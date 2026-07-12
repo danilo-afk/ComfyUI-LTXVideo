@@ -4,14 +4,17 @@ import comfy.model_management
 import torch
 import torch.nn.functional as F
 from comfy_api.latest import io
-from kornia.geometry.transform.pyramid import (
-    PyrUp,
-    build_laplacian_pyramid,
-    build_pyramid,
-    find_next_powerof_two,
-    is_powerof_two,
-    pad,
-)
+try:
+    from kornia.geometry.transform.pyramid import (
+        PyrUp,
+        build_laplacian_pyramid,
+        build_pyramid,
+        find_next_powerof_two,
+        is_powerof_two,
+        pad,
+    )
+except Exception:  # kornia>=0.8 removeu `pad` do pyramid -> nao quebrar o modulo (LTXVLaplacianPyramidBlend fica indisponivel; nao usamos)
+    PyrUp = build_laplacian_pyramid = build_pyramid = find_next_powerof_two = is_powerof_two = pad = None
 from torch import Tensor
 
 from .nodes_registry import comfy_node
